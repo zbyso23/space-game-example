@@ -50,6 +50,9 @@ export class MarketStore {
   }
 
   getPrices(location: Location) {
+    if (!(location in this.markets)) {
+      throw new Error('Invalid location');
+    }
     return this.markets[location];
   }
 }
