@@ -9,7 +9,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
 
   try {
     const store = getUserStoreByToken(token);
-    (req as any).store = store;
+    req.store = store;
     next();
   } catch (e: any) {
     res.status(401).json({ error: e.message });

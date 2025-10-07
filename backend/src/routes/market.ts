@@ -4,7 +4,7 @@ import { authMiddleware } from '../middleware/authMiddleware';
 export const marketRouter = Router();
 
 marketRouter.get('/market/:location', authMiddleware, (req, res) => {
-  const store = (req as any).store;
+  const store = req.store;
   const location = req.params.location;
 
   if (typeof location !== 'string') {

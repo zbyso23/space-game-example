@@ -1,13 +1,13 @@
 import { Router } from "express";
-import type { Resource } from "../stores/types";
+import type { Location, Resource } from "../stores/types";
 import { authMiddleware } from "../middleware/authMiddleware";
 
 export const tradeRouter = Router();
 
 tradeRouter.post('/buy', authMiddleware, (req, res) => {
-  const store = (req as any).store;
+  const store = req.store;
   const resource = req.body?.resource as Resource;
-  const location = req.body?.location;
+  const location = req.body?.location as Location;
 
   if (!resource || typeof resource !== 'object' || typeof location !== 'string') {
     return res.status(400).json({ error: 'Invalid data' });
@@ -22,9 +22,9 @@ tradeRouter.post('/buy', authMiddleware, (req, res) => {
 });
 
 tradeRouter.post('/sell', authMiddleware, (req, res) => {
-  const store = (req as any).store;
+  const store = req.store;
   const resource = req.body?.resource as Resource;
-  const location = req.body?.location;
+  const location = req.body?.location as Location;
 
   if (!resource || typeof resource !== 'object' || typeof location !== 'string') {
     return res.status(400).json({ error: 'Invalid data' });

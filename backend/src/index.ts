@@ -1,3 +1,4 @@
+import './express-types';
 import { createServer } from './createServer';
 
 const app = createServer();
