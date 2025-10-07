@@ -1,21 +1,22 @@
+import { Location } from '@/app/types';
 import { makeAutoObservable, computed, observable, action } from 'mobx';
 
 export class AppStore {
-  @observable count = 0;
+  @observable location: Location = 'earth';
 
   constructor() {
     makeAutoObservable(this, {
-      double: computed,
+      formated: computed
     });
   }
 
   @action
-  increment() {
-    this.count++;
+  travel(location: Location) {
+    this.location = location;
   }
 
   @computed
-  get double() {
-    return this.count * 2;
+  get formated() {
+    return `${this.location[0].toUpperCase()}${this.location.substring(1)}`;
   }
 }

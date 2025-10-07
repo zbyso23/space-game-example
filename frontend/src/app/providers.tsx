@@ -4,6 +4,7 @@ import { ReactNode, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { enableStaticRendering } from 'mobx-react-lite';
 import { StoreProvider } from '@/stores';
+import { GameProvider } from './libs/game/GameContext';
 enableStaticRendering(typeof window === 'undefined');
 
 export default function Providers({ children }: { children: ReactNode }) {
@@ -12,7 +13,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        {children}
+        <GameProvider>{children}</GameProvider>
       </StoreProvider>
     </QueryClientProvider>
   )
