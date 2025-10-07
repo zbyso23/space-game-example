@@ -55,6 +55,11 @@ export class UserStore {
       inventory: this.inventory.getState(),
       markets: {
         earth: this.markets.getPrices("earth"),
+        europa: this.markets.getPrices("europa"),
+        mars: this.markets.getPrices("mars"),
+        moon: this.markets.getPrices("moon"),
+        saturn: this.markets.getPrices("saturn"),
+        venus: this.markets.getPrices("venus"),
       },
     };
   }
