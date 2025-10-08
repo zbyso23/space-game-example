@@ -1,10 +1,13 @@
 'use client'
 
-import { ReactNode, useState } from 'react';
+import { StoreProvider } from '@/stores';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { enableStaticRendering } from 'mobx-react-lite';
-import { StoreProvider } from '@/stores';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
+import { ReactNode, useState } from 'react';
+import { Toaster } from 'sonner';
 import { GameProvider } from './libs/game/GameContext';
+
 enableStaticRendering(typeof window === 'undefined');
 
 export default function Providers({ children }: { children: ReactNode }) {
@@ -13,7 +16,12 @@ export default function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        <GameProvider>{children}</GameProvider>
+        <NuqsAdapter>
+          <GameProvider>
+            <Toaster position="top-center" richColors />
+            {children}
+          </GameProvider>
+        </NuqsAdapter>
       </StoreProvider>
     </QueryClientProvider>
   )

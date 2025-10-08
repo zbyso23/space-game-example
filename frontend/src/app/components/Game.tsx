@@ -1,0 +1,67 @@
+import { useStores } from "@/stores";
+import { ucFirst } from "@/utils/ucFirst";
+import Image from "next/image";
+import { useCallback, useEffect } from "react";
+import { useNonNullQueryState } from "../hooks/useNonNullQueryState";
+import { useLogin, useMe } from "../libs/game/useGame";
+import { Location } from "../types";
+import { Inventory } from "./Inventory";
+import { LoginForm } from "./LoginForm";
+import { Market } from "./Market";
+import { SelectRadix } from "./Select/SelectRadix";
+
+const planetList = ['earth', 'mars', 'venus', 'saturn', 'moon', 'europa'] as Location[];
+const planetOptions = planetList.map((planet) => {
+  return {
+    value: planet,
+    label: ucFirst(planet)
+  }
+});
+
+export const Game = () => {
+  const [planet, setPlanet] = useNonNullQueryState<Location>('planet', 'earth');
+  const { appStore } = useStores();
+
+  const login = useLogin();
+  const me = useMe();
+
+  useEffect(() => {
+    setPlanet(appStore.location);
+  }, [appStore.location]);
+
+  useEffect(() => {
+    if (planet && planet !== appStore.location) appStore.travel(planet);
+  }, [planet]);
+
+  const handleTravel = useCallback((planet: Location) => {
+    setPlanet(planet);
+  }, []);
+
+  const userStore = me.data;
+
+  return (
+    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-12 sm:pt-1">
+      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+        {!userStore && <LoginForm onLogin={login.mutate} />}
+        {userStore && <div>
+          <p>Name: {userStore.name}</p>
+          <p className="my-4">Location: {appStore.formated}</p>
+          <p>Money: {userStore.money}</p>
+          <p className="mt-2 mb-1 flex"><span className="mr-4">Travel:</span><SelectRadix className="mb-4" options={planetOptions} value={planet} onChange={handleTravel} /></p>
+          
+          <div className="flex flex-row align-top gap-2">
+            <Inventory store={userStore} location={appStore.location} />
+            <Market store={userStore} location={appStore.location} />
+          </div>
+          {/* <pre>{JSON.stringify(userStore.markets, null, 2)}</pre> */}
+        </div>}
+      </main>
+      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+        <a className="flex items-center gap-2 hover:underline hover:underline-offset-4" href="https://google.com" target="_blank" rel="noopener noreferrer">
+          <Image aria-hidden src="/file.svg" alt="File icon" width={16} height={16} />
+          Link
+        </a>
+      </footer>
+    </div>
+  )
+}
