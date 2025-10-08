@@ -4,6 +4,7 @@ import { tradeRouter } from './routes/trade';
 import { marketRouter } from './routes/market';
 import { authRouter } from './routes/auth';
 import { meRouter } from './routes/me';
+import { travelRouter } from './routes/travel';
 
 export const createServer = () => {
   const app = express();
@@ -14,6 +15,7 @@ export const createServer = () => {
   app.use('/api', meRouter);
   app.use('/api', tradeRouter);
   app.use('/api', marketRouter);
+  app.use('/api', travelRouter);
 
   return app;
 }

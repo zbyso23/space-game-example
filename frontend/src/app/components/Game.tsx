@@ -3,7 +3,7 @@ import { ucFirst } from "@/utils/ucFirst";
 import Image from "next/image";
 import { useCallback, useEffect } from "react";
 import { useNonNullQueryState } from "../hooks/useNonNullQueryState";
-import { useLogin, useMe } from "../libs/game/useGame";
+import { useLogin, useMe, useTravel } from "../libs/game/useGame";
 import { Location } from "../types";
 import { Inventory } from "./Inventory";
 import { LoginForm } from "./LoginForm";
@@ -24,6 +24,7 @@ export const Game = () => {
 
   const login = useLogin();
   const me = useMe();
+  const travel = useTravel();
 
   useEffect(() => {
     setPlanet(appStore.location);
@@ -33,9 +34,11 @@ export const Game = () => {
     if (planet && planet !== appStore.location) appStore.travel(planet);
   }, [planet]);
 
-  const handleTravel = useCallback((planet: Location) => {
-    setPlanet(planet);
-  }, []);
+  const handleTravel = useCallback((location: Location) => {
+    setPlanet(location);
+    travel.mutate({ location });
+    me.refetch();
+  }, [travel]);
 
   const userStore = me.data;
 

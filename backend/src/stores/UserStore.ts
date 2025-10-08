@@ -30,6 +30,10 @@ export class UserStore {
     return this.credit;
   }
 
+  travel() {
+    this.markets.updatePrices();
+  }
+
   buy(location: Location, resource: Resource) {
     const marketPrices = this.markets.getPrices(location);
     const marketPrice = marketPrices[resource.type][resource.quality];

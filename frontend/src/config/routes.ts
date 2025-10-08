@@ -15,7 +15,6 @@ export type TradeParams<T> = {
 export const apiRoutes = {
   hello: () => `${API_URL}/hello`,
 
-  // POST /login  (body: { name })
   login: ({ name }: LoginParams) => ({
     url: `${API_URL}${API_PREFIX}/login`,
     method: 'POST' as const,
@@ -23,21 +22,24 @@ export const apiRoutes = {
     body: { name },
   }),
 
-  // GET /me  (header: Authorization: <token>)
   me: ({ token }: AuthParams) => ({
     url: `${API_URL}${API_PREFIX}/me`,
     method: 'GET' as const,
     headers: { 'x-token': token },
   }),
 
-  // GET /market/:location  (header: Authorization, path param: location)
   market: ({ token, location }: MarketParams) => ({
     url: `${API_URL}${API_PREFIX}/market/${encodeURIComponent(location)}`,
     method: 'GET' as const,
     headers: { 'x-token': token },
   }),
 
-  // POST /buy  (header: Authorization, body: { location, resource })
+  travel: ({ token, location }: MarketParams) => ({
+    url: `${API_URL}${API_PREFIX}/travel/${encodeURIComponent(location)}`,
+    method: 'GET' as const,
+    headers: { 'x-token': token },
+  }),
+
   buy: ({ token, location, resource }: TradeParams<Resource>) => ({
     url: `${API_URL}${API_PREFIX}/buy`,
     method: 'POST' as const,
@@ -45,11 +47,10 @@ export const apiRoutes = {
     body: { location, resource },
   }),
 
-  // POST /sell  (header: Authorization, body: { location, resource })
   sell: ({ token, location, resource }: TradeParams<Resource>) => ({
     url: `${API_URL}${API_PREFIX}/sell`,
     method: 'POST' as const,
     headers: { 'x-token': token, 'Content-Type': 'application/json' },
     body: { location, resource },
-  }),
+  }),  
 };

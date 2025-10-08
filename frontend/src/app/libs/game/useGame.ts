@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiRoutes, TradeParams } from '@/config/routes';
+import { apiRoutes, MarketParams, TradeParams } from '@/config/routes';
 import { useGameContext } from './GameContext';
 import { fetcher } from '../api/fetcher';
-import { Resource, UserStore } from '@/app/types';
+import { Location, Resource, UserStore } from '@/app/types';
 
 export const useLogin = () => {
   const { setToken } = useGameContext();
@@ -32,6 +32,24 @@ export const useMe = () => {
     enabled: !!token,
   });
 };
+
+export const useTravel = () => {
+  const { token } = useGameContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ location }: { location: Location }) => {
+      const route = apiRoutes.travel({ token: token!, location });
+      return await fetcher(route.url, {
+        method: route.method,
+        headers: route.headers,
+      });
+    },
+    onSuccess: (_data) => {
+      queryClient.invalidateQueries({ queryKey: ['me', token] });
+    }
+  })
+}
 
 export const useMarket = (location: string) => {
   const { token } = useGameContext();
