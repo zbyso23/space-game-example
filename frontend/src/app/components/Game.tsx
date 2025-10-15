@@ -9,12 +9,13 @@ import { Inventory } from "./Inventory";
 import { LoginForm } from "./LoginForm";
 import { Market } from "./Market";
 import { SelectRadix } from "./Select/SelectRadix";
+import { MUIExample } from "./MuiExample";
 
 const planetList = ['earth', 'mars', 'venus', 'saturn', 'moon', 'europa'] as Location[];
 const classesCSS = {
     wrapper: "font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-12 sm:pt-1",
   main: "flex flex-col gap-[32px] row-start-2 items-center sm:items-start"
-  
+
 }
 
 export const Game = () => {
@@ -66,6 +67,7 @@ export const Game = () => {
           </div>
           {/* <pre>{JSON.stringify(userStore.markets, null, 2)}</pre> */}
         </div>}
+        <MUIExample />
       </main>
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
         <a className="flex items-center gap-2 hover:underline hover:underline-offset-4" href="https://google.com" target="_blank" rel="noopener noreferrer">
