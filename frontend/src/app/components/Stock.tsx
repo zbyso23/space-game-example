@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "./Button";
 import { Resource } from "../types";
+import { t, tQuality, tResource } from "../lang/lang";
 
 type Props = {
   children?: React.ReactNode;
@@ -14,14 +15,23 @@ type ResourceExtended = Resource & {
   price?: number;
 }
 
-export function Stock({ stockTable, isMarket, onTrade }: Props) {
-  const tradeButtonText = useMemo(() => isMarket ? 'Buy' : 'Sell', [isMarket]);
-  const resourceHeaderText = useMemo(() => isMarket ? 'Price' : 'Amount', [isMarket]);
-  const amounts = useMemo(() => {
-    return Object.fromEntries(stockTable.map(({ id }) => ([id, '0']))) as Record<string, string>;
-  }, [stockTable]);
+const classesCSS = {
+  wrapper: '',
+  table: 'min-w-full border-collapse text-xs text-gray-800 dark:text-gray-200',
+  th: 'border-b border-gray-200 dark:border-gray-700 p-2',
+  tr: 'bg-white dark:bg-gray-900/40 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors',
+  td: 'border-b border-gray-100 dark:border-gray-700 p-2',
+  input: 'border border-gray-300 dark:border-gray-700 bg-transparent px-2 py-1 text-sm mr-4',
+}
 
-  const [tradeAmounts, setTradeAmounts] = useState<Record<string, string>>(amounts);
+export function Stock({ stockTable, isMarket, onTrade }: Props) {
+  const [tradeAmounts, setTradeAmounts] = useState<Record<string, string>>({});
+  const tradeButtonText = useMemo(() => isMarket ? t('trade.buy') : t('trade.sell'), [isMarket]);
+  const resourceHeaderText = useMemo(() => isMarket ? t('trade.price') : t('trade.amount'), [isMarket]);
+
+  useEffect(() => {
+    setTradeAmounts(Object.fromEntries(stockTable.map(({ id }) => ([id, '0']))) as Record<string, string>);
+  }, [stockTable]);
 
   const updateTradeAmount = (id: string, value: string) => {
     setTradeAmounts(current => {
@@ -36,12 +46,12 @@ export function Stock({ stockTable, isMarket, onTrade }: Props) {
   }
 
   if (stockTable.length === 0) return (
-    <div className="flex flex-row items-center justify-items-center"></div>
+    <div className={classesCSS.wrapper}></div>
   )
 
   return (
-    <div className="flex flex-row items-center justify-items-center">
-      <table className="min-w-full border-collapse text-xs text-gray-800 dark:text-gray-200">
+    <div className={classesCSS.wrapper}>
+      <table className={classesCSS.table}>
         <colgroup>
           <col className="w-1/2 bg-gray-50 dark:bg-gray-800/60" />
           <col className="w-1/4" />
@@ -49,21 +59,21 @@ export function Stock({ stockTable, isMarket, onTrade }: Props) {
         </colgroup>
         <thead className="bg-gray-100 dark:bg-gray-800/80 text-left">
           <tr>
-            <th className="border-b border-gray-200 dark:border-gray-700 p-2">Type</th>
-            <th className="border-b border-gray-200 dark:border-gray-700 p-2">Quality</th>
-            <th className="border-b border-gray-200 dark:border-gray-700 p-2">{resourceHeaderText}</th>
-            <th className="border-b border-gray-200 dark:border-gray-700 p-2"></th>
+            <th className={classesCSS.th}>{t('trade.type')}</th>
+            <th className={classesCSS.th}>{t('trade.quality')}</th>
+            <th className={classesCSS.th}>{resourceHeaderText}</th>
+            <th className={classesCSS.th}></th>
           </tr>
         </thead>
         <tbody>
           {stockTable.map(({ id, type, quality, amount, price }) => (
-            <tr key={id} className="bg-white dark:bg-gray-900/40 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors">
-              <td className="border-b border-gray-100 dark:border-gray-700 p-2">{type}</td>
-              <td className="border-b border-gray-100 dark:border-gray-700 p-2">{quality}</td>
-              <td className="border-b border-gray-100 dark:border-gray-700 p-2">{isMarket ? price : amount}</td>
-              <td className="border-b border-gray-100 dark:border-gray-700 p-2">
+            <tr key={id} className={classesCSS.tr}>
+              <td className={classesCSS.td}>{tResource(type)}</td>
+              <td className={classesCSS.td}>{tQuality(quality)}</td>
+              <td className={classesCSS.td}>{isMarket ? price : amount}</td>
+              <td className={classesCSS.td}>
                 <div className="flex">
-                <input className="border border-gray-300 dark:border-gray-700 bg-transparent px-2 py-1 text-sm mr-4" value={tradeAmounts[id]} onChange={e => updateTradeAmount(id, e.target.value)} style={{ width: '50px' }}/>
+                <input className={classesCSS.input} value={tradeAmounts[id] ?? '0'} onChange={e => updateTradeAmount(id, e.target.value)} style={{ width: '50px' }}/>
                 <Button variant="primary" onClick={() => handleTrade(id, { type, quality, amount: Number(tradeAmounts[id]) })}>{tradeButtonText}</Button>
                 </div>
               </td>

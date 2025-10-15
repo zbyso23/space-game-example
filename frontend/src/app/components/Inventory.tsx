@@ -5,6 +5,7 @@ import { useSell } from "../libs/game/useGame";
 import { createAmountSchema } from "../schemas";
 import { toast } from "sonner";
 import { extractZodMessage } from "@/utils/zodUtils";
+import { t } from "../lang/lang";
 
 type ResourceExtended = Resource & {
   id: string;
@@ -24,12 +25,12 @@ export function Inventory({ store, location }: Props) {
       const id = [item.type, item.quality].join('');
       return { ...item, id };
     })
-  }, [store]);
+  }, [store.inventory]);
 
   const handleSell = (_id: string, resource: Resource) => {
     const inventoryItem = store.inventory.find((item) => item.type === resource.type && item.quality === resource.quality);
     if (!inventoryItem) {
-      toast.error('Cannot find resource');
+      toast.error(t('errors.cannotFindResource'));
       return false;
     }
     const schema = createAmountSchema(inventoryItem.amount);
